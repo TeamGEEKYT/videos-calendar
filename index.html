@@ -1,0 +1,199 @@
+<!-- hello world -->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December Videos Calendar</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    height: 100vh;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 1vmin;
+    padding: 1.5vmin;
+    background: radial-gradient(circle at top, #1d5c45, #0b2a21 75%);
+    color: #fdf8ee;
+    font-family: Georgia, "Times New Roman", serif;
+    text-align: center;
+  }
+
+  h1 { font-size: clamp(1.2rem, 4.5vmin, 2.6rem); color: #ffd97a; }
+  a {color: #fff}
+
+  main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(5, minmax(0, 1fr));
+    gap: 1.2vmin;
+  }
+
+  /* Cases par défaut : blanc-gris */
+  .case {
+    --couleur: #d9dde1;
+    --texte-survol: #14211c;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    overflow: hidden;
+    padding: 2px;
+    border: 3px solid var(--couleur);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+    transition: background-color .25s, color .25s, transform .25s;
+  }
+
+  .case.rouge { --couleur: #d62832; --texte-survol: #fff; }
+  .case.bleu  { --couleur: #2f6fe0; --texte-survol: #fff; }
+
+  .case:hover,
+  .case:focus {
+    background: var(--couleur);
+    color: var(--texte-survol);
+    transform: scale(1.04);
+    outline: none;
+  }
+  .case:focus-visible { box-shadow: 0 0 0 3px #ffd97a; }
+
+  .case b    { font-size: clamp(1rem, 4.5vmin, 2.2rem); line-height: 1.1; }
+  .case span { font-size: clamp(.6rem, 2.2vmin, 1rem); line-height: 1.15; }
+
+  footer { font-size: clamp(.7rem, 2vmin, .95rem); opacity: .8; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .case { transition: none; }
+    .case:hover, .case:focus { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>🎄 December Videos Calendar 🎄</h1>
+  </header>
+
+  <main>
+    <a id="a_1" class="case" tabindex="0"><b>1</b><span id="b_1">???</span></a>
+    <a id="a_2" class="case" tabindex="0"><b>2</b><span id="b_2">???</span></a>
+    <a id="a_3" class="case bleu" tabindex="0"><b>3</b><span id="b_3">???</span></a>
+    <a id="a_4" class="case rouge" tabindex="0"><b>4</b><span id="b_4">???</span></a>
+    <a id="a_5" class="case" tabindex="0"><b>5</b><span id="b_5">???</span></a>
+
+    <a id="a_6" class="case bleu" tabindex="0"><b>6</b><span id="b_6">???</span></a>
+    <a id="a_7" class="case" tabindex="0"><b>7</b><span id="b_7">???</span></a>
+    <a id="a_8" class="case rouge" tabindex="0"><b>8</b><span id="b_8">???</span></a>
+    <a id="a_9" class="case bleu" tabindex="0"><b>9</b><span id="b_9">???</span></a>
+    <a id="a_10" class="case" tabindex="0"><b>10</b><span id="b_10">???</span></a>
+
+    <a id="a_11" class="case" tabindex="0"><b>11</b><span id="b_11">???</span></a>
+    <a id="a_12" class="case rouge" tabindex="0"><b>12</b><span id="b_12">???</span></a>
+    <a id="a_13" class="case" tabindex="0"><b>13</b><span id="b_13">???</span></a>
+    <a id="a_14" class="case" tabindex="0"><b>14</b><span id="b_14">???</span></a>
+    <a id="a_15" class="case bleu" tabindex="0"><b>15</b><span id="b_15">???</span></a>
+
+    <a id="a_16" class="case rouge" tabindex="0"><b>16</b><span id="b_16">???</span></a>
+    <a id="a_17" class="case" tabindex="0"><b>17</b><span id="b_17">???</span></a>
+    <a id="a_18" class="case bleu" tabindex="0"><b>18</b><span id="b_18">???</span></a>
+    <a id="a_19" class="case" tabindex="0"><b>19</b><span id="b_19">???</span></a>
+    <a id="a_20" class="case rouge" tabindex="0"><b>20</b><span id="b_20">???</span></a>
+
+    <a id="a_21" class="case bleu" tabindex="0"><b>21</b><span id="b_21">???</span></a>
+    <a id="a_22" class="case" tabindex="0"><b>22</b><span id="b_22">???</span></a>
+    <a id="a_23" class="case" tabindex="0"><b>23</b><span id="b_23">???</span></a>
+    <a id="a_24" class="case rouge" tabindex="0"><b>24</b><span id="b_24">???</span></a>
+    <a id="a_25" class="case rouge" tabindex="0"><b>25</b><span id="b_25">???</span></a>
+  </main>
+
+  <footer>
+    &copy; Team Geek 2026 | All Rights Reserved<br>
+    Blue means cover video, red means Christmas-related video, white means no video. Time based on UTC.
+  </footer>
+
+  <!-- SPOILERS!!! -->
+  <script>
+    /*
+      SPOILERS AHEAD
+      IF YOU WANT TO SPOIL YOURSELF ANY VIDEOS FROM DECEMBER, THEN FEEL FREE TO TAKE A LOOK
+      HOWEVER, PLEASE DO NOT SPOIL THIS TO ANYONE ELSE...!
+      or just warn them, but DON'T SPOIL THIS!
+    
+    
+    
+    
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    */
+    (function() {"use strict"
+      const devTest = false
+      const currentDay = new Date().getUTCDate()
+      console.log(currentDay)
+      if (new Date().getUTCMonth()!==11&&!devTest) {
+        console.log("Not current month!")
+      } else {
+        const vids=["No Video","No Video","FIREBIRD by Roselia","ROBLOX Generation Error Christmas Event","No Video","Miku by Anamanaguchi","No Video","vid8","Static by FLAVOR FOLEY","No Video","No Video","vid12","No Video","No Video","vid15","vid16","No Video","vid18","No Video","vid20","vid21","No Video","No Video","vid24","CHRISTMAS GIFTS + "];const vidIDs=["","","","","","","","","","","","","","","","","","","","","","","","",""]
+        let v = 1
+        while (v<=25) {
+          if (new Date().getUTCHours()>=12&&v<=currentDay&&vids[v-1]!=="No Video")
+            document.getElementById("a_"+v).href = "https://youtu.be/"+vidIDs[v-1]
+          if (v<=currentDay||vids[v-1]==="No Video")
+            document.getElementById("b_"+v).innerText = vids[v-1]
+          v++
+        }
+      }
+    })()
+  </script>
+
+</body>
+</html>
